@@ -1,27 +1,30 @@
 name: tests
-
-on: [push, pull_request]
-
 jobs:
   build:
     runs-on: ubuntu-latest
-
     strategy:
       matrix:
-        ruby: [ '3.0', 'ruby-head' ]
-
+        ruby:
+        - '3.0'
+        - ruby-head
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-        with:
-          node-version: 18
-      - name: Set up Ruby ${{ matrix.ruby }}
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: ${{ matrix.ruby }}
-      - name: Install dependencies
-        run: |
-          bundle install --jobs 4 --retry 3
-          npm install
-      - name: Test with Rake
-        run: bundle exec rake
+    - uses: actions/checkout@v3
+    - uses: actions/setup-node@v3
+      with:
+        node-version: 18
+    - name: Set up Ruby ${{ matrix.ruby }}
+      uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: ${{ matrix.ruby }}
+    - name: Install dependencies
+      run: 'bundle install --jobs 4 --retry 3
+
+        npm install
+
+        '
+    - name: Test with Rake
+      run: bundle exec rake
+'on':
+  push: null
+  pull_request: null
+  workflow_dispatch: null
